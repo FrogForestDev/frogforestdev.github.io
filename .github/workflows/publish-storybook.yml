@@ -1,0 +1,26 @@
+name: Publish storybook
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/publish-storybook.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: Lexi-Skye/frogforestdev-storybook
+          ref: 5746e08d4d72df34c7f33229d29551cc41ae5795
+          persist-credentials: false
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+      - uses: actions/deploy-pages@v4
